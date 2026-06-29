@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "Geet",
+  "version": "1.2.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvCvXKyxkCDUnvq664AHdL4y7a3jpEUFfP7zRUuSUj9wKPGnug4MzFawcde+NTOGddO3DADYIUObRpVeMJpy1j5Q5R+Yc8BPZkna7UTRXc4j2nOPB01CD40imVnZcEnrm5qoxV15bZJ22mEa2BvUFvNqcps9qiIEsa9ONjnCda/SR/HKHyQITka09OmHFMqbZHVY52ZraMaW3p44gUqLAWt1Jpg19zh9SfK3GHYR6FaBbHnZUPTeNiofT3YapoRsTeDpQVlEkq9jA4HrdxSbQb2L/S5ce+L1f4c+Gfm8zjJE9n//aYSfNmBM2DXfJ9uI8JeHPHGN1Fn1NO6bZdumMjwIDAQAB",
+  "description": "Automatically commit accepted LeetCode solutions and problem statements to GitHub.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://leetcode.com/*",
+    "https://api.github.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://leetcode.com/problems/*"
+      ],
+      "js": [
+        "injected.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://leetcode.com/problems/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    },
+    "default_title": "Geet"
+  },
+  "options_page": "options.html"
+}
